@@ -1,14 +1,13 @@
 <script>
+    import QuizCard from '$lib/components/QuizCard.svelte';
+
     let { data } = $props();
 </script>
 
 <h1>Welcome to JavaScriptKiddies</h1>
-<h2>ALL QUIZZES</h2>
 
-<div>
-    {#each data.quizzes as q}
-        <a href="./quiz/{q.slug}">
-            <pre>{JSON.stringify(q)}</pre>
-        </a>
+<div class="flex flex-col gap-10">
+    {#each data.quizzes as quiz}
+        <QuizCard {quiz} />
     {/each}
 </div>
