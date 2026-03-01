@@ -1,13 +1,16 @@
-<script>
-    import QuizCard from '$lib/components/QuizCard.svelte';
+<script lang="ts">
+    import QuizList from '$lib/components/QuizList.svelte';
+    import type { Quiz } from '$lib/model/quiz';
 
-    let { data } = $props();
+    interface Props {
+        data: {
+            quizzes: Quiz[];
+        };
+    }
+
+    let { data }: Props = $props();
 </script>
 
 <h1>Welcome to JavaScriptKiddies</h1>
 
-<div class="flex flex-col gap-10">
-    {#each data.quizzes as quiz}
-        <QuizCard {quiz} />
-    {/each}
-</div>
+<QuizList quizzes={data.quizzes} />

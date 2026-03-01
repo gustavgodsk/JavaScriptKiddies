@@ -7,8 +7,8 @@
     let { question }: Props = $props();
 </script>
 
-<a href="/questions/{question.slug}">
-    <div class="aspect-3/2 w-3xs bg-green-200">
+<div class="w-full bg-primary-500">
+    <a href="/questions/{question.slug}">
         <p>{question.title}</p>
-    </div>
-</a>
+    </a>
+</div>

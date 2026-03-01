@@ -1,12 +1,17 @@
 <script lang="ts">
     import type { ClientQuestion } from '$lib/model/question';
     import { handleSubmitAnswer } from '$lib/utils/handleSubmitAnswer';
+    import CodeSnippet from './CodeSnippet.svelte';
+    import { getQuizManager } from '$lib/stores/quizManager.svelte';
+    import Pre from './Pre.svelte';
 
     interface Props {
         question: ClientQuestion;
     }
 
     let { question }: Props = $props();
+
+    const quizManager = getQuizManager();
 
     let selectedChoiceId: number | null = $state(null);
     let isSubmitting = $state(false);
@@ -33,13 +38,16 @@
         } else {
             isCorrect = result.isCorrect!;
             explanation = result.explanation!;
+            quizManager.recordAnswer(isCorrect);
         }
 
         isSubmitting = false;
     }
+
+    let labelStyles = $derived(isCorrect ? 'text-green-500' : 'text-red-500');
 </script>
 
-<article class="bg-purple-200">
+<article class="bg-purple-200 dark:bg-gray-500">
     <header>
         <h2>{question.title}</h2>
         <span>
@@ -52,17 +60,14 @@
     <p>{question.description}</p>
 
     {#if question.code_snippet}
-        <pre><code>{question.code_snippet}</code></pre>
+        <CodeSnippet code={question.code_snippet} language={question.language} />
     {/if}
 
     <form onsubmit={handleSubmit}>
         {#if question.choices}
             {#each question.choices as choice}
                 <!-- todo: fix dynamic class -->
-                <label
-                    class:correct={isCorrect === true && selectedChoiceId === choice.id}
-                    class:incorrect={isCorrect === false && selectedChoiceId === choice.id}
-                >
+                <label class="flex flex-col {labelStyles}">
                     <input
                         type="radio"
                         name="choice_{question.id}"
@@ -93,4 +98,6 @@
             <p>{explanation}</p>
         </div>
     {/if}
+
+    <Pre obj={question}></Pre>
 </article>

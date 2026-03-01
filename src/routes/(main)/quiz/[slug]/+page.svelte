@@ -1,7 +1,10 @@
 <script lang="ts">
+    import Quiz from '$lib/components/Quiz.svelte';
+    import { createQuizManager } from '$lib/stores/quizManager.svelte';
+
     let { data } = $props();
+
+    createQuizManager(() => data.questions);
 </script>
 
-{#each data.questions as question}
-    <pre>{JSON.stringify(question)}</pre>
-{/each}
+<Quiz questions={data.questions} />

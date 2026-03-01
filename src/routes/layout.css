@@ -1,1 +1,32 @@
 @import 'tailwindcss';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* https://uicolors.app/generate */
+@theme {
+    --color-primary-50: #faf6fd;
+    --color-primary-100: #f5edfa;
+    --color-primary-200: #eadaf4;
+    --color-primary-300: #dcbceb;
+    --color-primary-400: #c794de;
+    --color-primary-500: #ad6acb;
+    --color-primary-600: #914bae;
+    --color-primary-700: #793c8f;
+    --color-primary-800: #643275;
+    --color-primary-900: #562e61;
+    --color-primary-950: #35143e;
+}
+
+
+/* Tell Shiki to use the dark variables when Tailwind's dark class is active */
+html.dark .shiki,
+html.dark .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}

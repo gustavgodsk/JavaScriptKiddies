@@ -5,10 +5,12 @@
     let { children } = $props();
 </script>
 
-<div>
+<div
+    class="flex min-h-screen flex-col bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-50"
+>
     <Header />
 
-    <main>
+    <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         {@render children()}
     </main>
 

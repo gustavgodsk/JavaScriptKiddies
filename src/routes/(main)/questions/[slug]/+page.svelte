@@ -5,6 +5,5 @@
 </script>
 
 {#if data.question}
-    <pre>{JSON.stringify(data.question)}</pre>
     <Question question={data.question} />
 {/if}

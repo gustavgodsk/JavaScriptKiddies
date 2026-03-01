@@ -1,15 +1,19 @@
 <script lang="ts">
     import type { Quiz } from '$lib/model/quiz';
+    import Pre from './Pre.svelte';
 
     interface Props {
         quiz: Quiz;
+        pre?: boolean;
     }
-    let { quiz }: Props = $props();
+    let { quiz, pre = true }: Props = $props();
 </script>
 
-<a href="/quiz/{quiz.slug}">
-    <div class="aspect-3/2 w-3xs bg-blue-200">
-        <pre>{JSON.stringify(quiz)}</pre>
+<div class="flex w-full flex-col bg-primary-500">
+    {#if pre}
+        <Pre obj={quiz} />
+    {/if}
+    <a href="/quiz/{quiz.slug}">
         <p>{quiz.title}</p>
-    </div>
-</a>
+    </a>
+</div>

@@ -1,13 +1,28 @@
 <script lang="ts">
-    import QuizCard from '$lib/components/QuizCard.svelte';
+    import QuizList from '$lib/components/QuizList.svelte';
+    import type { Quiz } from '$lib/model/quiz';
+    import { groupByLanguage } from '$lib/utils/grouping';
 
-    let { data } = $props();
+    interface Props {
+        data: {
+            quizzes: Quiz[];
+        };
+    }
+
+    let { data }: Props = $props();
+    let groupedQuizzes = $derived(groupByLanguage(data.quizzes));
 </script>
 
-<h1>ALL QUIZZES</h1>
+<h1>All quizzes</h1>
 
-<div class="flex flex-col gap-10">
-    {#each data.quizzes as quiz}
-        <QuizCard {quiz} />
+<QuizList quizzes={data.quizzes} />
+
+<h2>Quizzes grouped by language</h2>
+<div class="flex flex-col gap-4 bg-primary-200 p-4">
+    {#each groupedQuizzes as group}
+        <div class="flex flex-col bg-primary-300">
+            <h3>{group.language.title}</h3>
+            <QuizList quizzes={group.items} pre={true} />
+        </div>
     {/each}
 </div>
