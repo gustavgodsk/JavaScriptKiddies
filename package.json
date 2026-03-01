@@ -30,7 +30,7 @@
 	},
 	"dependencies": {
 		"@fontsource-variable/jetbrains-mono": "^5.2.8",
-		"lucide-svelte": "^0.575.0",
+		"@lucide/svelte": "^0.575.0",
 		"pg": "^8.19.0",
 		"shiki": "^4.0.0"
 	}

@@ -1,22 +1,21 @@
 <script lang="ts">
-    import type { Theme } from '$lib/model/theme';
-    import ThemeButton from './ThemeButton.svelte';
+    import { Sun, Moon } from '@lucide/svelte';
 
-    let currentTheme: Theme = $state('system');
+    let isDark = $state(false);
 
     $effect(() => {
-        const savedTheme = localStorage.getItem('theme') as Theme | null;
-        if (savedTheme === 'light' || savedTheme === 'dark') {
-            currentTheme = savedTheme;
-        } else {
-            currentTheme = 'system';
-        }
+        isDark = document.documentElement.classList.contains('dark');
 
         const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-        const handleChange = () => {
-            if (currentTheme === 'system') {
-                applyTheme('system');
+        const handleChange = (e: MediaQueryListEvent) => {
+            if (!localStorage.getItem('theme')) {
+                isDark = e.matches;
+                if (isDark) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
             }
         };
 
@@ -24,29 +23,23 @@
         return () => mediaQuery.removeEventListener('change', handleChange);
     });
 
-    function applyTheme(theme: Theme) {
-        currentTheme = theme;
-        const htmlClassList = document.documentElement.classList;
+    function toggleTheme() {
+        isDark = !isDark;
 
-        if (theme === 'dark') {
-            htmlClassList.add('dark');
+        if (isDark) {
+            document.documentElement.classList.add('dark');
             localStorage.setItem('theme', 'dark');
-        } else if (theme === 'light') {
-            htmlClassList.remove('dark');
-            localStorage.setItem('theme', 'light');
         } else {
-            localStorage.removeItem('theme');
-            if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                htmlClassList.add('dark');
-            } else {
-                htmlClassList.remove('dark');
-            }
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
         }
     }
 </script>
 
-<div class="flex" role="group">
-    <ThemeButton text="☀️ Light" theme="light" {applyTheme} {currentTheme} />
-    <ThemeButton text="🌙 Dark" theme="dark" {applyTheme} {currentTheme} />
-    <ThemeButton text="💻 System" theme="system" {applyTheme} {currentTheme} />
-</div>
+<button onclick={toggleTheme} class="cursor-pointer p-2" aria-label="Toggle theme">
+    {#if isDark}
+        <Sun />
+    {:else}
+        <Moon />
+    {/if}
+</button>
