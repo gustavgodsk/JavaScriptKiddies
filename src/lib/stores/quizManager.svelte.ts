@@ -1,5 +1,6 @@
 import { getContext, setContext } from 'svelte';
 import type { ClientQuestion } from '$lib/model/question';
+import { triggerFireworksBurst } from './fireworks.svelte';
 
 export interface QuizManager {
     readonly currentIndex: number;
@@ -33,6 +34,9 @@ export function createQuizManager(getQuestions: () => ClientQuestion[]): QuizMan
 
         nextQuestion() {
             currentIndex++;
+            if (currentIndex >= getQuestions().length) {
+                triggerFireworksBurst();
+            }
         },
         recordAnswer(isCorrect: boolean) {
             if (isCorrect) correctCount++;

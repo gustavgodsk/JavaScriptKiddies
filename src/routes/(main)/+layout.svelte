@@ -1,8 +1,8 @@
 <script lang="ts">
     import '@fontsource-variable/jetbrains-mono';
-
     import Header from '$lib/components/Header.svelte';
     import Footer from '$lib/components/Footer.svelte';
+    import FireworksContainer from '$lib/components/FireworksContainer.svelte';
 
     let { children } = $props();
 </script>
@@ -16,3 +16,5 @@
 
     <Footer />
 </div>
+
+<FireworksContainer />
