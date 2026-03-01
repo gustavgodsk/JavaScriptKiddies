@@ -1,12 +1,11 @@
 @import 'tailwindcss';
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* https://uicolors.app/generate */
 @theme {
+
+    /*  Supports weights 100-800 */
+    --font-sans: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
     --color-primary-50: #faf6fd;
     --color-primary-100: #f5edfa;
     --color-primary-200: #eadaf4;
@@ -18,15 +17,22 @@
     --color-primary-800: #643275;
     --color-primary-900: #562e61;
     --color-primary-950: #35143e;
+
+    --color-background-primary: var(--color-white);
+    --color-foreground-primary: var(--color-slate-900);
 }
 
+.dark {
+    --color-background-primary: var(--color-slate-950);
+    --color-foreground-primary: var(--color-slate-50);
+}
 
 /* Tell Shiki to use the dark variables when Tailwind's dark class is active */
 html.dark .shiki,
 html.dark .shiki span {
-  color: var(--shiki-dark) !important;
-  background-color: var(--shiki-dark-bg) !important;
-  font-style: var(--shiki-dark-font-style) !important;
-  font-weight: var(--shiki-dark-font-weight) !important;
-  text-decoration: var(--shiki-dark-text-decoration) !important;
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
 }

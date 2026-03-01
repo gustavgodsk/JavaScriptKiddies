@@ -8,7 +8,8 @@
 </script>
 
 <div class="w-full bg-primary-500">
-    <a href="/questions/{question.slug}">
+    <a href="/questions/{question.slug}" class="flex justify-between">
         <p>{question.title}</p>
+        <span>{question.difficulty.title}</span>
     </a>
 </div>

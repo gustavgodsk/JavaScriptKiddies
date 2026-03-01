@@ -6,7 +6,8 @@ export interface LanguageGroup<T> {
 }
 
 export function groupByLanguage<T extends { language: Language }>(
-    dataArray: T[]
+    dataArray: T[],
+    itemSorter?: (a: T, b: T) => number // Optional sorting function for the inner items
 ): LanguageGroup<T>[] {
     const grouped = dataArray.reduce(
         (acc, item) => {
@@ -26,5 +27,19 @@ export function groupByLanguage<T extends { language: Language }>(
         {} as Record<string, LanguageGroup<T>>
     );
 
-    return Object.values(grouped);
+    const groupedArray = Object.values(grouped);
+
+    //Outer sort (alphabetically)
+    groupedArray.sort((groupA, groupB) => {
+        return groupA.language.title.localeCompare(groupB.language.title);
+    });
+
+    //Custom inner sort (optional)
+    if (itemSorter) {
+        groupedArray.forEach((group) => {
+            group.items.sort(itemSorter);
+        });
+    }
+
+    return groupedArray;
 }
