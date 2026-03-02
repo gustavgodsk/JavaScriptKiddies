@@ -16,10 +16,6 @@
         { id: 'languages', label: 'Languages', icon: '3' },
         { id: 'difficulties', label: 'Difficulties', icon: '4' }
     ];
-
-    $effect(() => {
-        console.log(data);
-    });
 </script>
 
 <div class="flex h-screen w-screen overflow-hidden bg-zinc-50 dark:bg-zinc-900">
