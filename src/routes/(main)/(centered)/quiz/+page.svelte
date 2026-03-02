@@ -1,11 +1,11 @@
 <script lang="ts">
     import QuizList from '$lib/components/QuizList.svelte';
-    import type { Quiz } from '$lib/model/quiz';
+    import type { QuizWithStats } from '$lib/server/db/types';
     import { groupByLanguage } from '$lib/utils/grouping';
 
     interface Props {
         data: {
-            quizzes: Quiz[];
+            quizzes: QuizWithStats[];
         };
     }
 

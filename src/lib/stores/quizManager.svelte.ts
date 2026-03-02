@@ -1,5 +1,5 @@
 import { getContext, setContext } from 'svelte';
-import type { ClientQuestion } from '$lib/model/question';
+import type { ClientQuestion } from '$lib/server/db/types';
 import { triggerFireworksBurst } from './fireworks.svelte';
 
 export interface QuizManager {

@@ -1,6 +1,6 @@
 <script lang="ts">
     import Question from '$lib/components/Question.svelte';
-    import type { ClientQuestion } from '$lib/model/question';
+    import type { ClientQuestion } from '$lib/server/db/types';
     import { getQuizManager } from '$lib/stores/quizManager.svelte';
 
     interface Props {

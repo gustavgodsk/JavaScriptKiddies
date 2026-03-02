@@ -1,8 +1,8 @@
 <script lang="ts">
-    import type { Quiz } from '$lib/model/quiz';
+    import type { QuizWithStats } from '$lib/server/db/types';
     import QuizCard from './QuizCard.svelte';
     interface Props {
-        quizzes: Quiz[];
+        quizzes: QuizWithStats[];
         pre?: boolean;
     }
     let { quizzes, pre = false }: Props = $props();

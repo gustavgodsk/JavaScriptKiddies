@@ -1,11 +1,13 @@
+<!-- TODO FIX -->
+
 <script lang="ts">
-    import type { Question } from '$lib/model/question';
+    import type { AdminQuestion } from '$lib/server/db/types';
 
     interface Props {
-        qst: Question | null;
+        qst?: AdminQuestion;
     }
 
-    let { qst = null }: Props = $props();
+    let { qst }: Props = $props();
 
     // Svelte 5 state for the quiz
     let question = $state('');

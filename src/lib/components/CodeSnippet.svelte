@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { Language } from '$lib/model/language';
+    import type { Language } from '$lib/server/db/types';
     import { highlight } from '$lib/utils/shiki';
 
     interface Props {

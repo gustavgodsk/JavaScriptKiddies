@@ -1,9 +1,11 @@
 <script lang="ts">
-    import type { Question } from '$lib/model/question';
+    import type { AdminQuestion } from '$lib/server/db/types';
     import QuestionItem from './QuestionItem.svelte';
 
-    let { questions }: { questions: Question[] } = $props();
+    let { questions }: { questions: AdminQuestion[] } = $props();
 </script>
+
+<!-- TODO FIX -->
 
 <div class="overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800">
     <div class="overflow-x-auto">

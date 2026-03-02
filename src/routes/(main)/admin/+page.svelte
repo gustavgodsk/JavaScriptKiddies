@@ -1,8 +1,8 @@
 <script lang="ts">
-    import type { AdminInfo } from './proxy+layout.server';
+    import type { LayoutData } from './$types';
 
     interface Props {
-        data: AdminInfo;
+        data: LayoutData;
     }
 
     let { data }: Props = $props();

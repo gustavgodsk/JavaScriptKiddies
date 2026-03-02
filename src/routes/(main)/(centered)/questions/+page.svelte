@@ -1,7 +1,7 @@
 <script lang="ts">
     import QuestionCard from '$lib/components/QuestionCard.svelte';
     import QuestionList from '$lib/components/QuestionList.svelte';
-    import type { ClientQuestion } from '$lib/model/question.js';
+    import type { ClientQuestion } from '$lib/server/db/types';
     import { groupByLanguage } from '$lib/utils/grouping';
 
     interface Props {

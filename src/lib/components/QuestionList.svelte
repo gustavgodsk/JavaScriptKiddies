@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { ClientQuestion } from '$lib/model/question';
+    import type { ClientQuestion } from '$lib/server/db/types';
     import QuestionCard from './QuestionCard.svelte';
 
     interface Props {

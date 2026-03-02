@@ -1,9 +1,9 @@
 <script lang="ts">
-    import type { Quiz } from '$lib/model/quiz';
+    import type { QuizWithStats } from '$lib/server/db/types';
     import Pre from './Pre.svelte';
 
     interface Props {
-        quiz: Quiz;
+        quiz: QuizWithStats;
         pre?: boolean;
     }
     let { quiz, pre = true }: Props = $props();
@@ -15,5 +15,6 @@
     {/if}
     <a href="/quiz/{quiz.slug}">
         <p>{quiz.title}</p>
+        <p>success rate: {quiz.successRate}</p>
     </a>
 </div>
