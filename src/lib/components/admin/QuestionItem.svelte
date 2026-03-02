@@ -1,6 +1,6 @@
 <script lang="ts">
     // Svelte 5 Props
-    let { question } = $props<{ question: any }>();
+    let { question } = $props();
 
     // Optional: Handle local actions
     const handleEdit = () => {
@@ -16,11 +16,11 @@
         <div class="flex gap-1 text-[10px] font-bold">
             {#each ['a', 'b', 'c', 'd', 'e'] as letter}
                 {#if question[`option_${letter}`]}
-					<span
+                    <span
                         class="flex h-5 w-5 items-center justify-center rounded border border-zinc-200 bg-zinc-100 text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400"
                     >
-						{letter.toUpperCase()}
-					</span>
+                        {letter.toUpperCase()}
+                    </span>
                 {/if}
             {/each}
         </div>

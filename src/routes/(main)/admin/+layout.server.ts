@@ -1,4 +1,4 @@
-import type { PageServerLoad } from './$types';
+import type { LayoutServerLoad } from './$types';
 import { pool } from '$lib/server/db.js';
 import type { Quiz } from '$lib/model/quiz';
 import type { Question } from '$lib/model/question';
@@ -13,7 +13,7 @@ export interface AdminInfo {
     difficulties: Difficulty[];
 }
 
-export const load: PageServerLoad = async (): Promise<AdminInfo> => {
+export const load: LayoutServerLoad = async (): Promise<AdminInfo> => {
     // 1. Define all our queries
     const languagesQuery = `SELECT id, title, code FROM languages ORDER BY title ASC;`;
 

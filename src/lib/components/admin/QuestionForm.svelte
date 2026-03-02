@@ -1,4 +1,12 @@
 <script lang="ts">
+    import type { Question } from '$lib/model/question';
+
+    interface Props {
+        qst: Question | null;
+    }
+
+    let { qst = null }: Props = $props();
+
     // Svelte 5 state for the quiz
     let question = $state('');
     let options = $state({
@@ -27,6 +35,10 @@
     }
 </script>
 
+{#if qst}
+    <p>current question: {qst.title}</p>
+{/if}
+
 <div class="space-y-6">
     <div class="flex flex-col gap-2">
         <label for="q" class="text-sm font-semibold text-zinc-700 dark:text-zinc-300">
@@ -44,7 +56,7 @@
         {#each Object.keys(options) as letter}
             <div class="flex flex-col gap-2">
                 <div class="flex items-center justify-between">
-                    <label for={letter} class="text-xs font-bold uppercase text-zinc-500">
+                    <label for={letter} class="text-xs font-bold text-zinc-500 uppercase">
                         Option {letter}
                     </label>
                     <label class="flex items-center gap-1 text-xs text-zinc-400">
@@ -70,7 +82,9 @@
         {/each}
     </div>
 
-    <div class="flex items-center justify-end gap-3 border-t border-zinc-100 pt-6 dark:border-zinc-800">
+    <div
+        class="flex items-center justify-end gap-3 border-t border-zinc-100 pt-6 dark:border-zinc-800"
+    >
         <button
             onclick={resetForm}
             class="rounded-lg px-4 py-2 text-sm font-medium text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
@@ -79,7 +93,7 @@
         </button>
         <button
             onclick={handleSave}
-            class="rounded-lg bg-orange-600 px-6 py-2 text-sm font-bold text-white hover:bg-orange-700 active:scale-95 transition-transform"
+            class="rounded-lg bg-orange-600 px-6 py-2 text-sm font-bold text-white transition-transform hover:bg-orange-700 active:scale-95"
         >
             Save Question
         </button>
