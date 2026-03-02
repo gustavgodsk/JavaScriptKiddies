@@ -22,7 +22,8 @@ export const load: PageServerLoad = async () => {
         FROM quizzes q
         -- Join the languages table to get access to its columns
         JOIN languages l ON q.language_id = l.id
-        LEFT JOIN questions qst ON qst.quiz_id = q.id
+        LEFT JOIN quiz_questions qq ON qq.quiz_id = q.id        
+        LEFT JOIN questions qst ON qst.id = qq.question_id      
         
         -- Because we used aggregate functions (SUM), we must group by all non-aggregated columns
         GROUP BY q.id, l.id, l.title, l.code

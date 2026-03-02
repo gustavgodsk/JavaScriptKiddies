@@ -19,12 +19,13 @@ export const load: PageServerLoad = async ({ params }) => {
             q.slug,
             json_build_object('id', l.id, 'title', l.title, 'code', l.code) as language,
             json_build_object('id', d.id, 'title', d.title, 'level', d.level) as difficulty
-        FROM questions q
-        INNER JOIN quizzes quiz ON q.quiz_id = quiz.id
-        LEFT JOIN languages l ON q.language_id = l.id
-        LEFT JOIN difficulties d ON q.difficulty_id = d.id
-        WHERE quiz.slug = $1
-    `;
+            FROM questions q
+            INNER JOIN quiz_questions qq ON q.id = qq.question_id  
+            INNER JOIN quizzes quiz ON qq.quiz_id = quiz.id        
+            LEFT JOIN languages l ON q.language_id = l.id
+            LEFT JOIN difficulties d ON q.difficulty_id = d.id
+            WHERE quiz.slug = $1
+`;
 
     // Pass params.title to match the WHERE q.title = $1 clause
     const qResult = await pool.query<ClientQuestion>(questionQuery, [params.slug]);
