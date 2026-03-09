@@ -8,10 +8,6 @@ export const handle: Handle = async ({ event, resolve }) => {
     const { url, cookies } = event;
 
     if (url.pathname.startsWith('/api/admin') || url.pathname.startsWith('/admin')) {
-        if (url.pathname === '/login') {
-            return await resolve(event);
-        }
-
         const passwordCookie = cookies.get('password');
         const isAuthorized = verifySession(passwordCookie);
 
