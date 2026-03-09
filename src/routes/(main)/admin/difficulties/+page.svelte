@@ -1,7 +1,8 @@
 <script lang="ts">
     import DifficultyList from '$lib/components/admin/DifficultyList.svelte';
     import DifficultyForm from '$lib/components/admin/DifficultyForm.svelte';
-    import type { LayoutData } from '../$types.js';
+    import { invalidateAll } from '$app/navigation';
+    import type { LayoutData } from './$types';
     import type { Difficulty } from '$lib/server/db/types';
 
     interface Props {
@@ -13,7 +14,6 @@
     let isLoading = $state(false);
     let message = $state('');
 
-    // This matches the Omit<Difficulty, 'id'> structure from the component
     async function handleAddDifficulty(newDifficulty: Difficulty) {
         isLoading = true;
         message = '';
@@ -25,41 +25,39 @@
                 body: JSON.stringify({ difficulty: newDifficulty })
             });
 
-            if (!response.ok) throw new Error(`Failed to save difficulty: ${response.statusText}`);
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                message = `Error: ${errorData.message || response.statusText}`;
+                return;
+            }
 
-            message = 'Successfully added!';
-            // Optionally: invalidateAll() to refresh the page data if using SvelteKit load functions
+            message = 'Added!';
+            await invalidateAll();
+            setTimeout(() => { message = ''; }, 2000);
         } catch (err) {
-            message = 'Error: ' + (err as Error).message;
+            message = (err as Error).message;
         } finally {
             isLoading = false;
         }
     }
 </script>
 
-<!-- TODO -->
+<h2 class="mb-4 text-sm font-bold uppercase tracking-widest text-zinc-500">
+    Add Difficulty
+</h2>
 
-<h2>Welcome to all difficulties</h2>
+<DifficultyForm onSubmit={handleAddDifficulty} />
+
+<div class="h-6 mb-8 mt-2">
+    {#if isLoading}
+        <p class="text-xs text-zinc-400 animate-pulse uppercase">Saving...</p>
+    {:else if message}
+        <p class="text-xs font-bold text-orange-600 uppercase tracking-tighter">{message}</p>
+    {/if}
+</div>
+
+<h2 class="mb-4 text-sm font-bold uppercase tracking-widest text-zinc-500">
+    Existing Difficulties
+</h2>
 
 <DifficultyList difficulties={data.difficulties} />
-
-<div class="mx-auto max-w-2xl p-8">
-    <h1 class="mb-6 text-2xl font-bold">Difficulties</h1>
-
-    <div
-        class="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950"
-    >
-        <h2 class="mb-4 text-lg font-medium">Add New Difficulty</h2>
-
-        <DifficultyForm onSubmit={handleAddDifficulty} />
-
-        {#if isLoading}
-            <p class="mt-4 animate-pulse text-sm text-zinc-500">Saving to database...</p>
-        {/if}
-
-        {#if message}
-            <p class="mt-4 text-sm font-medium text-orange-600">{message}</p>
-        {/if}
-    </div>
-</div>
->>>>>>> 78c38fed53732ae9e059f36da733fc15a4427dbc
