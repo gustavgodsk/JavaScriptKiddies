@@ -33,8 +33,10 @@
 		"@fontsource-variable/jetbrains-mono": "^5.2.8",
 		"@lucide/svelte": "^0.575.0",
 		"drizzle-orm": "^0.45.1",
+		"drizzle-zod": "^0.8.3",
 		"fireworks-js": "^2.10.8",
 		"pg": "^8.19.0",
-		"shiki": "^4.0.0"
+		"shiki": "^4.0.0",
+		"zod": "^4.3.6"
 	}
 }

@@ -5,6 +5,7 @@
 // Insert/update language
 // Insert/update difficulty
 
+import { eq } from 'drizzle-orm';
 import { db } from '../db';
 import { difficulties } from '../db/schema';
 import type { Difficulty } from '../db/types';
@@ -27,4 +28,14 @@ export async function saveDifficulty(data: Difficulty): Promise<Difficulty> {
     }
 
     return result;
+}
+
+export async function deleteDifficulty(id: string): Promise<string> {
+    const [result] = await db
+        .delete(difficulties)
+        .where(eq(difficulties.id, id))
+        .returning({ id: difficulties.id });
+
+    if (!result) throw new Error('DB Query error: Failed to delete difficulty');
+    return result.id;
 }
