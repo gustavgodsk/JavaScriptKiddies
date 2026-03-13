@@ -15,15 +15,11 @@
     }
 
     let { items, title = 'Navigation', dir = '' }: Props = $props();
-
-    let activeId = $derived(page.url.pathname.replace(/^\//, '') || 'home');
 </script>
 
-<aside
-    class="flex h-screen w-64 flex-col border-r border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950"
->
-    <div class="flex h-16 items-center border-b border-zinc-200 px-6 dark:border-zinc-800">
-        <span class="text-lg font-bold tracking-tight text-zinc-900 dark:text-white">
+<aside class="flex h-screen w-64 flex-col border-r border-border bg-background">
+    <div class="flex h-16 items-center border-b px-6">
+        <span class="text-lg font-bold tracking-tight">
             {title}
         </span>
     </div>
@@ -31,13 +27,15 @@
     <nav class="flex-1 overflow-y-auto p-4">
         <ul class="space-y-1">
             {#each items as item}
+                {@const targetPath = `${dir}/${item.page}`.replace(/\/\/+/g, '/')}
+
+                {@const isActive = page.url.pathname === targetPath}
+
                 <li>
                     <a
-                        href="{dir}/{item.page}"
-                        class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors
-						{activeId === item.page
-                            ? 'bg-orange-50 text-orange-600 dark:bg-orange-500/10 dark:text-orange-400'
-                            : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50'}"
+                        href={targetPath}
+                        class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium
+                        {isActive ? 'text-primary' : 'text-foreground hover:text-primary'}"
                     >
                         {#if item.icon}
                             <span class="text-lg">{item.icon}</span>

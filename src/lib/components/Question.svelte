@@ -4,6 +4,7 @@
     import CodeSnippet from './CodeSnippet.svelte';
     import { getQuizManager } from '$lib/stores/quizManager.svelte';
     import Pre from './Pre.svelte';
+    import { Check, X } from '@lucide/svelte';
 
     interface Props {
         question: ClientQuestion;
@@ -42,10 +43,10 @@
         isSubmitting = false;
     }
 
-    let labelStyles = $derived(isCorrect ? 'text-green-500' : 'text-red-500');
+    let labelStyles = $derived(isCorrect ? 'text-success' : 'text-incorrect');
 </script>
 
-<article class="bg-purple-200 dark:bg-gray-500">
+<article class="">
     <header>
         <h2>{question.title}</h2>
         <span>
@@ -82,7 +83,7 @@
         {/if}
 
         {#if errorMsg}
-            <p class="bg-red-500">{errorMsg}</p>
+            <p class="text-desctuctive-foreground bg-destructive">{errorMsg}</p>
         {/if}
 
         {#if isCorrect !== true}
@@ -94,7 +95,15 @@
 
     {#if explanation}
         <div class:success={isCorrect} class:failure={!isCorrect}>
-            <h3>{isCorrect ? '🎉 Correct!' : '❌ Incorrect'}</h3>
+            <h3 class="flex flex-row items-center">
+                {#if isCorrect}
+                    <Check />
+                    Correct!
+                {:else}
+                    <X />
+                    Incorrect
+                {/if}
+            </h3>
             <p>{explanation}</p>
         </div>
     {/if}

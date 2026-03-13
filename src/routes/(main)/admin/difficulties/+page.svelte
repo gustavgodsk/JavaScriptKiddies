@@ -2,6 +2,7 @@
     import DifficultyList from '$lib/components/admin/DifficultyList.svelte';
     import DifficultyForm from '$lib/components/admin/DifficultyForm.svelte';
     import { invalidateAll } from '$app/navigation';
+    import { createMutation } from '$lib/utils/api.svelte';
     import type { LayoutData } from '../$types';
     import type { Difficulty } from '$lib/server/db/types';
 
@@ -11,37 +12,22 @@
 
     let { data }: Props = $props();
 
-    let isLoading = $state(false);
-    let message = $state('');
+    const saveDifficulty = createMutation<{ difficulty: Difficulty }, { difficulty: Difficulty }>(
+        '/api/admin/difficulty/save',
+        'POST'
+    );
 
-    //todo: handleDeleteDifficulty
+    let showSuccess = $state(false);
 
     async function handleAddDifficulty(newDifficulty: Difficulty) {
-        isLoading = true;
-        message = '';
+        const result = await saveDifficulty.mutate({ difficulty: newDifficulty });
 
-        try {
-            const response = await fetch('/api/admin/difficulty/save', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ difficulty: newDifficulty })
-            });
-
-            if (!response.ok) {
-                const errorData = await response.json().catch(() => ({}));
-                message = `Error: ${errorData.message || response.statusText}`;
-                return;
-            }
-
-            message = 'Added!';
+        if (result) {
+            showSuccess = true;
             await invalidateAll();
             setTimeout(() => {
-                message = '';
+                showSuccess = false;
             }, 2000);
-        } catch (err) {
-            message = (err as Error).message;
-        } finally {
-            isLoading = false;
         }
     }
 </script>
@@ -51,10 +37,14 @@
 <DifficultyForm onSubmit={handleAddDifficulty} />
 
 <div class="mt-2 mb-8 h-6">
-    {#if isLoading}
+    {#if saveDifficulty.isLoading}
         <p class="animate-pulse text-xs text-zinc-400 uppercase">Saving...</p>
-    {:else if message}
-        <p class="text-xs font-bold tracking-tighter text-orange-600 uppercase">{message}</p>
+    {:else if saveDifficulty.error}
+        <p class="text-xs font-bold tracking-tighter text-red-600 uppercase">
+            Error: {saveDifficulty.error}
+        </p>
+    {:else if showSuccess}
+        <p class="text-xs font-bold tracking-tighter text-green-600 uppercase">Added!</p>
     {/if}
 </div>
 
@@ -63,4 +53,3 @@
 </h2>
 
 <DifficultyList difficulties={data.difficulties} />
-

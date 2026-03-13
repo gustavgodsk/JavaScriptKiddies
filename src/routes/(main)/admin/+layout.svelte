@@ -1,5 +1,5 @@
 <script lang="ts">
-    import SideMenu from '$lib/components/SideMenu.svelte';
+    import SideMenu from '$lib/components/admin/SideMenu.svelte';
 
     let { children } = $props();
 

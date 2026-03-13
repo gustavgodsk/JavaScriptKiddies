@@ -9,7 +9,7 @@
     let { quiz, pre = true }: Props = $props();
 </script>
 
-<div class="flex w-full flex-col bg-primary-500">
+<div class="flex w-full flex-col bg-primary/40">
     {#if pre}
         <Pre obj={quiz} />
     {/if}

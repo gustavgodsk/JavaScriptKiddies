@@ -1,5 +1,5 @@
 <script lang="ts" module></script>
 
-<div class="bg-blue-500">
+<div class="bg-primary">
     <p>FOOTER</p>
 </div>

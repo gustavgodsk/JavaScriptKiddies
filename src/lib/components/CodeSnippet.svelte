@@ -11,7 +11,7 @@
 </script>
 
 <div class="relative">
-    <div class="absolute top-0 right-0 m-2 rounded-sm bg-gray-200 p-1">
+    <div class="absolute top-0 right-0 m-2 rounded-sm p-1">
         {language.code}
     </div>
 
@@ -20,6 +20,8 @@
             {@html html}
         </div>
     {:catch error}
-        <pre class="bg-red-50 p-4 text-red-500"><code>Failed to highlight code: {error}</code></pre>
+        <pre class="bg-destructive/50 p-4 text-destructive"><code
+                >Failed to highlight code: {error}</code
+            ></pre>
     {/await}
 </div>

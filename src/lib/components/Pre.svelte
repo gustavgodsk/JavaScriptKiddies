@@ -5,8 +5,4 @@
     let { obj }: Props = $props();
 </script>
 
-<pre class="overflow-x-auto bg-slate-100 p-4 text-sm dark:bg-slate-800">{JSON.stringify(
-        obj,
-        null,
-        2
-    )}</pre>
+<pre class="overflow-x-auto p-4 text-sm">{JSON.stringify(obj, null, 2)}</pre>

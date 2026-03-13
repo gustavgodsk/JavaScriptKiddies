@@ -3,36 +3,155 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  --font-sans: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
 
-    /*  Supports weights 100-800 */
-    --font-sans: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
-    --color-primary-50: #faf6fd;
-    --color-primary-100: #f5edfa;
-    --color-primary-200: #eadaf4;
-    --color-primary-300: #dcbceb;
-    --color-primary-400: #c794de;
-    --color-primary-500: #ad6acb;
-    --color-primary-600: #914bae;
-    --color-primary-700: #793c8f;
-    --color-primary-800: #643275;
-    --color-primary-900: #562e61;
-    --color-primary-950: #35143e;
+  --color-brand-50: #faf7fd;
+  --color-brand-100: #f3ecfb;
+  --color-brand-200: #eadcf8;
+  --color-brand-300: #d9c1f1;
+  --color-brand-400: #c199e7;
+  --color-brand-500: #a972da;
+  --color-brand-600: #9353ca;
+  --color-brand-700: #7e40b0;
+  --color-brand-800: #6b3990;
+  --color-brand-900: #572f74;
+  --color-brand-950: #3e1959;
 
-    --color-background-primary: var(--color-white);
-    --color-foreground-primary: var(--color-slate-900);
+    --color-success: hsl(var(--success));
+    --color-incorrect: hsl(var(--incorrect));
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  /* Containers on top of bg (eg. quiz cards) */
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  /* Floating elements */
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  /* Neutral actions (ie. cancel button) */
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  /* Faded bg and text */
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  /* Danger actions */
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  /* Standard dividing lines */
+  --color-border: hsl(var(--border));
+
+  /* Outlines specifically for form input */
+  --color-input: hsl(var(--input));
+
+  /* Main CTA color */
+  --color-primary: var(--theme-primary);
+  --color-primary-foreground: var(--theme-primary-foreground);
+
+  /* Hover states */
+  --color-accent: var(--theme-accent);
+  --color-accent-foreground: var(--theme-accent-foreground);
+
+  /* Glow around element when keyboard focus */
+  --color-ring: var(--theme-ring);
+}
+
+:root {
+  --success: 155.93, 100%, 34.71%;
+    --incorrect:344.92, 84.83%, 58.63%;
+  --background: 0 0% 100%;
+  --foreground: 0 0% 8%;
+  --card: 0 0% 90%;
+  --card-foreground: 0 0% 8%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 8%;
+  --secondary: 0 0% 95%;
+  --secondary-foreground: 0 0% 12%;
+  --muted: 0 0% 95%;
+  --muted-foreground: 0 0% 42%;
+  --destructive: 0 72% 52%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 88%;
+  --input: 0 0% 88%;
+  
+  --theme-primary: var(--color-brand-600);
+  --theme-primary-foreground: #ffffff; 
+
+  --theme-accent: var(--color-brand-100);
+  --theme-accent-foreground: var(--color-brand-900);
+
+  --theme-ring: var(--color-brand-400);
 }
 
 .dark {
-    --color-background-primary: var(--color-slate-950);
-    --color-foreground-primary: var(--color-slate-50);
+  --success: 155.93, 100%, 34.71%;
+    --incorrect:344.92, 84.83%, 58.63%;
+  --background: 0 0% 4%;
+  --foreground: 0 0% 95%;
+  --card: 0 0% 8%;
+  --card-foreground: 0 0% 95%;
+  --popover: 0 0% 6%;
+  --popover-foreground: 0 0% 95%;
+  --secondary: 0 0% 14%;
+  --secondary-foreground: 0 0% 90%;
+  --muted: 0 0% 12%;
+  --muted-foreground: 0 0% 55%;
+  --destructive: 0 62% 50%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 18%;
+  --input: 0 0% 18%;
+
+  --theme-primary: var(--color-brand-500);
+  --theme-primary-foreground: #ffffff;
+
+  --theme-accent: var(--color-brand-900);
+  --theme-accent-foreground: var(--color-brand-100);
+
+  --theme-ring: var(--color-brand-500);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background-color: hsl(0 0% 10% / 0.6);
+    backdrop-filter: blur(24px);
+    border: 1px solid hsl(0 0% 100% / 0.08);
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  }
+}
+
+.disable-animations *,
+.disable-animations *::before,
+.disable-animations *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
 
 /* Tell Shiki to use the dark variables when Tailwind's dark class is active */
 html.dark .shiki,
 html.dark .shiki span {
-    color: var(--shiki-dark) !important;
-    background-color: var(--shiki-dark-bg) !important;
-    font-style: var(--shiki-dark-font-style) !important;
-    font-weight: var(--shiki-dark-font-weight) !important;
-    text-decoration: var(--shiki-dark-text-decoration) !important;
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
 }
