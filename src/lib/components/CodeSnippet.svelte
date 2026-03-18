@@ -20,8 +20,6 @@
             {@html html}
         </div>
     {:catch error}
-        <pre class="bg-destructive/50 p-4 text-destructive"><code
-                >Failed to highlight code: {error}</code
-            ></pre>
+        <pre class="bg-destructive p-4"><code>Failed to highlight code: {error}</code></pre>
     {/await}
 </div>

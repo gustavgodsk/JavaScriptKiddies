@@ -2,6 +2,7 @@
     import Header from '$lib/components/utils/Header.svelte';
     import Footer from '$lib/components/utils/Footer.svelte';
     import FireworksContainer from '$lib/components/FireworksContainer.svelte';
+    import { ModeWatcher } from 'mode-watcher';
 
     let { children } = $props();
 </script>
@@ -14,4 +15,5 @@
     <Footer />
 </div>
 
+<ModeWatcher />
 <FireworksContainer />

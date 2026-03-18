@@ -1,45 +1,17 @@
 <script lang="ts">
-    import { Sun, Moon } from '@lucide/svelte';
+    import SunIcon from '@lucide/svelte/icons/sun';
+    import MoonIcon from '@lucide/svelte/icons/moon';
 
-    let isDark = $state(false);
-
-    $effect(() => {
-        isDark = document.documentElement.classList.contains('dark');
-
-        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-        const handleChange = (e: MediaQueryListEvent) => {
-            if (!localStorage.getItem('theme')) {
-                isDark = e.matches;
-                if (isDark) {
-                    document.documentElement.classList.add('dark');
-                } else {
-                    document.documentElement.classList.remove('dark');
-                }
-            }
-        };
-
-        mediaQuery.addEventListener('change', handleChange);
-        return () => mediaQuery.removeEventListener('change', handleChange);
-    });
-
-    function toggleTheme() {
-        isDark = !isDark;
-
-        if (isDark) {
-            document.documentElement.classList.add('dark');
-            localStorage.setItem('theme', 'dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-            localStorage.setItem('theme', 'light');
-        }
-    }
+    import { toggleMode } from 'mode-watcher';
+    import { Button } from '$lib/components/ui/button/index.js';
 </script>
 
-<button onclick={toggleTheme} class="cursor-pointer p-2" aria-label="Toggle theme">
-    {#if isDark}
-        <Sun />
-    {:else}
-        <Moon />
-    {/if}
-</button>
+<Button onclick={toggleMode} variant="outline" size="icon">
+    <SunIcon
+        class="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all! dark:scale-0 dark:-rotate-90"
+    />
+    <MoonIcon
+        class="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all! dark:scale-100 dark:rotate-0"
+    />
+    <span class="sr-only">Toggle theme</span>
+</Button>

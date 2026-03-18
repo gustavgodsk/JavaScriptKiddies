@@ -2,7 +2,7 @@
     import ThemeToggle from './ThemeToggle.svelte';
 </script>
 
-<div class="flex w-full items-center bg-primary px-10 py-2">
+<div class="flex w-full items-center px-10 py-2">
     <div class="flex gap-10 underline">
         <a href="/">Home</a>
         <a href="/quiz">All quizzes</a>

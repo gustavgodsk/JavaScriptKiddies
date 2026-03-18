@@ -22,6 +22,20 @@
       "when": 1773058636428,
       "tag": "0002_huge_newton_destine",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1773841107485,
+      "tag": "0003_fearless_surge",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1773842594576,
+      "tag": "0004_bumpy_the_enforcers",
+      "breakpoints": true
     }
   ]
 }

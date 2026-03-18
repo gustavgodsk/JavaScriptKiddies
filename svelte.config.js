@@ -8,7 +8,11 @@ const config = {
         // See https://svelte.dev/docs/kit/adapters for more information about adapters.
         adapter: adapter()
     },
-    extensions: ['.svelte']
+    extensions: ['.svelte'],
+    vitePlugin: {
+        dynamicCompileOptions: ({ filename }) =>
+            filename.includes('node_modules') ? undefined : { runes: true }
+    }
 };
 
 export default config;

@@ -1,0 +1,1 @@
+ALTER TABLE "difficulties" ADD COLUMN "color" varchar DEFAULT 'blue' NOT NULL;

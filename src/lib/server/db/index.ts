@@ -1,12 +1,12 @@
-import { Pool } from 'pg';
+import postgres from 'postgres';
 import { DATABASE_URL } from '$env/static/private';
-import { drizzle } from 'drizzle-orm/node-postgres';
+import { drizzle } from 'drizzle-orm/postgres-js';
 import * as schema from './schema';
 
-export const pool = new Pool({
-    connectionString: DATABASE_URL,
+// The postgres.js driver handles pooling natively. 
+const client = postgres(DATABASE_URL, {
     max: 20,
-    idleTimeoutMillis: 30000
+    idle_timeout: 30
 });
 
-export const db = drizzle(pool, { schema });
+export const db = drizzle(client, { schema });

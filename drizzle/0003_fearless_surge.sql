@@ -1,0 +1,1 @@
+ALTER TABLE "languages" ADD COLUMN "icon_code" varchar(255) DEFAULT 'material-symbols:code' NOT NULL;

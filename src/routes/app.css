@@ -1,0 +1,49 @@
+@import './layout.css';
+
+@theme {
+    --font-sans: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+
+    --color-brand-50: #faf7fd;
+    --color-brand-100: #f3ecfb;
+    --color-brand-200: #eadcf8;
+    --color-brand-300: #d9c1f1;
+    --color-brand-400: #c199e7;
+    --color-brand-500: #a972da;
+    --color-brand-600: #9353ca;
+    --color-brand-700: #7e40b0;
+    --color-brand-800: #6b3990;
+    --color-brand-900: #572f74;
+    --color-brand-950: #3e1959;
+
+    --color-success: hsl(var(--success));
+    --color-incorrect: hsl(var(--incorrect));
+}
+
+:root {
+    --success: 155.93, 100%, 34.71%;
+    --incorrect: 344.92, 84.83%, 58.63%;
+}
+
+.dark {
+    --success: 155.93, 100%, 34.71%;
+    --incorrect: 344.92, 84.83%, 58.63%;
+}
+
+.disable-animations *,
+.disable-animations *::before,
+.disable-animations *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}
+
+/* Tell Shiki to use the dark variables when Tailwind's dark class is active */
+html.dark .shiki,
+html.dark .shiki span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+}

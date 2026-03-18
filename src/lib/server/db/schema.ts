@@ -4,13 +4,15 @@ import { pgTable, serial, varchar, text, integer, boolean, primaryKey } from 'dr
 export const languages = pgTable('languages', {
     id: varchar('id', { length: 255 }).primaryKey(),
     title: varchar('title', { length: 255 }).notNull(),
-    code: varchar('code', { length: 255 }).notNull()
+    code: varchar('code', { length: 255 }).notNull(),
+    iconCode: varchar('icon_code', { length: 255 }).notNull().default("material-symbols:code")
 });
 
 export const difficulties = pgTable('difficulties', {
     id: varchar('id', { length: 255 }).primaryKey(),
     title: varchar('title', { length: 255 }).notNull(),
-    level: integer('level').notNull().default(0)
+    level: integer('level').notNull().default(0),
+    color: varchar('color').notNull().default("blue"),
 });
 
 export const questions = pgTable('questions', {

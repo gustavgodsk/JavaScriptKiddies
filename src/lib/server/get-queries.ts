@@ -65,11 +65,7 @@ export async function getQuizBySlugWithStats(slug: string) {
             title: quizzes.title,
             description: quizzes.description,
             slug: quizzes.slug,
-            language: {
-                id: languages.id,
-                title: languages.title,
-                code: languages.code
-            },
+            language: languages,
             totalQuizAttempts: sql<number>`COALESCE(SUM(${questions.totalAttempts}), 0)::int`,
             successRate: sql<number>`
       CASE 
@@ -96,11 +92,7 @@ export async function getAllQuizzesWithStats() {
             title: quizzes.title,
             description: quizzes.description,
             slug: quizzes.slug,
-            language: {
-                id: languages.id,
-                title: languages.title,
-                code: languages.code
-            },
+            language: languages,
             totalQuizAttempts: sql<number>`COALESCE(SUM(${questions.totalAttempts}), 0)::int`,
             successRate: sql<number>`
       CASE 
@@ -135,11 +127,7 @@ export async function getAdminQuizzes() {
             title: quizzes.title,
             description: quizzes.description,
             slug: quizzes.slug,
-            language: {
-                id: languages.id,
-                title: languages.title,
-                code: languages.code
-            },
+            language: languages,
             difficulty: {
                 id: difficulties.id,
                 title: difficulties.title,
