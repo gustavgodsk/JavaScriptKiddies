@@ -11,7 +11,12 @@ export function groupByLanguage<T extends { language: Language | null }>(
 ): LanguageGroup<T>[] {
     const grouped = dataArray.reduce(
         (acc, item) => {
-            const lang = item.language ?? { id: 'unknown', title: 'Unknown', code: 'unknown' };
+            const lang = item.language ?? {
+                id: 'unknown',
+                title: 'Unknown',
+                code: 'unknown',
+                iconCode: 'material-symbols:code'
+            };
             const langId = lang.id;
 
             if (!acc[langId]) {

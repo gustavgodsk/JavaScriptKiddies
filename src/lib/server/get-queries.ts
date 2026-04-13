@@ -121,32 +121,25 @@ export async function getAdminQuestions() {
 }
 
 export async function getAdminQuizzes() {
-    return await db
-        .select({
-            id: quizzes.id,
-            title: quizzes.title,
-            description: quizzes.description,
-            slug: quizzes.slug,
-            language: languages,
-            difficulty: {
-                id: difficulties.id,
-                title: difficulties.title,
-                level: difficulties.level
-            },
-            totalQuizAttempts: sql<number>`COALESCE(SUM(${questions.totalAttempts}), 0)::int`,
-            successRate: sql<number>`
-      CASE 
-        WHEN SUM(${questions.totalAttempts}) > 0 
-        THEN ROUND((SUM(${questions.correctAttempts})::numeric / SUM(${questions.totalAttempts})) * 100, 1)::float
-        ELSE 0 
-      END
-    `
-        })
-        .from(quizzes)
-        .leftJoin(languages, eq(quizzes.languageId, languages.id))
-        .leftJoin(difficulties, eq(quizzes.difficultyId, difficulties.id))
-        .leftJoin(quizQuestionConnections, eq(quizQuestionConnections.quizId, quizzes.id))
-        .leftJoin(questions, eq(questions.id, quizQuestionConnections.questionId))
-        .groupBy(quizzes.id, languages.id, difficulties.id)
-        .orderBy(sql`${quizzes.id} DESC`);
+    return await db.query.quizzes.findMany({
+        with: {
+            language: true,
+            difficulty: true,
+            quizQuestionConnections: {
+                columns: {
+                    questionId: true
+                },
+                with: {
+                    question: {
+                        columns: {
+                            id: true,
+                            title: true,
+                            slug: true
+                        }
+                    }
+                }
+            }
+        },
+        orderBy: (quiz, { desc }) => [desc(quiz.id)]
+    });
 }
