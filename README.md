@@ -20,7 +20,7 @@ Run `docker compose down -v` to also clear the storage/cache (this will delete t
 
 *When running the database the first time, do the following:*
 1. Run `bunx drizzle-kit migrate` to add the schema to the database.
-2. Inside `/scripts`, run `bun load_db.js seed.sql` to insert mock data into the database.
+2. Inside `/scripts`, run `bun seed_db.js seed.sql` to insert mock data into the database.
 
 # Environment variables
 Create a `.env` file and insert this to connect to the development database
